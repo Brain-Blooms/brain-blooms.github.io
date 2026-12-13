@@ -1,0 +1,58 @@
+[
+ {
+  "slug": "card-pairs",
+  "name": "Card Pairs",
+  "skill": "Memory",
+  "idea": "Flip cards to find matching pairs",
+  "status": "done"
+ },
+ {
+  "slug": "sequence-memory",
+  "name": "Sequence Memory",
+  "skill": "Memory",
+  "idea": "Watch coloured tiles light up, repeat the order",
+  "status": "done"
+ },
+ {
+  "slug": "word-scramble",
+  "name": "Word Scramble",
+  "skill": "Language",
+  "idea": "Put jumbled letters in order to make a word",
+  "status": "done"
+ },
+ {
+  "slug": "find-the-odd-one",
+  "name": "Find the Odd One",
+  "skill": "Attention",
+  "idea": "Spot the one different symbol in a grid",
+  "status": "todo"
+ },
+ {
+  "slug": "number-tap",
+  "name": "Number Tap",
+  "skill": "Speed",
+  "idea": "Tap numbers in order 1 to N",
+  "status": "todo"
+ },
+ {
+  "slug": "pattern-next",
+  "name": "What Comes Next",
+  "skill": "Problem solving",
+  "idea": "Pick the shape that continues the pattern",
+  "status": "todo"
+ },
+ {
+  "slug": "rotate-to-match",
+  "name": "Rotate to Match",
+  "skill": "Visual-spatial",
+  "idea": "Pick which turned shape matches the target",
+  "status": "todo"
+ },
+ {
+  "slug": "breathing-pacer",
+  "name": "Breathing Pacer",
+  "skill": "Calm",
+  "idea": "A slow guided breathing circle",
+  "status": "todo"
+ }
+]

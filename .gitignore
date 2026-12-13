@@ -1,0 +1,4 @@
+_site/
+public/
+__pycache__/
+staging/*/

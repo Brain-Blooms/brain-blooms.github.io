@@ -1,0 +1,47 @@
+[
+ {
+  "slug": "card-pairs",
+  "name": "Card Pairs",
+  "skill": "Memory",
+  "title": "Card Pairs: free memory matching game",
+  "description": "A relaxed memory game: turn over cards to find matching pairs. Free, no sign-up, and it gently adapts to you.",
+  "how": [
+   "Tap a card to turn it over and see the picture.",
+   "Tap a second card to look for the same picture.",
+   "If the two match, they stay face up. If not, they turn back over, so try to remember where each picture was.",
+   "Keep going until every pair is found. Wrong guesses are fine, there is no timer."
+  ],
+  "trains": "Card Pairs exercises short-term visual memory: holding a picture and its position in mind while you look for its partner. It also uses attention and planning, because you choose which card to try next based on what you have already seen. The game starts with a few pairs and adds more as you do well, so the effort stays comfortable.",
+  "tip": "Play together and take turns. Say the pictures out loud as you turn them over, for example 'a red apple in the top corner', because describing what you see helps everyone remember. Enjoy the conversation as much as the game."
+ },
+ {
+  "slug": "sequence-memory",
+  "name": "Sequence Memory",
+  "skill": "Memory",
+  "title": "Sequence Memory: free pattern memory game",
+  "description": "Watch shapes light up one by one, then repeat the order. A calm, free memory game with no timer and no sign-up.",
+  "how": [
+   "Watch the shapes light up one at a time. Take your time, nothing is rushed.",
+   "When the message says it is your turn, tap the shapes in the same order.",
+   "If you get the whole order right, you win the round. A wrong tap simply ends the round, and you can try again straight away.",
+   "The game starts with short patterns and slowly adds more steps as you improve."
+  ],
+  "trains": "Sequence Memory exercises working memory, which is the ability to hold a few pieces of information in mind for a short while. It also uses attention while you watch and a little planning while you rehearse the order in your head. Each shape has its own symbol as well as a position, so the game does not depend on telling colours apart.",
+  "tip": "Try saying the pattern quietly to yourself as it lights up, for example 'star, heart, circle'. Many people find that turning shapes into words, or grouping them into small chunks of two or three, makes the order easier to keep. If you are playing with someone, let them guess before you reveal the answer."
+ },
+ {
+  "slug": "word-scramble",
+  "name": "Word Scramble",
+  "skill": "Language",
+  "title": "Word Scramble: free word puzzle game",
+  "description": "Put jumbled letters in the right order to spell an everyday word. A relaxed, free word game with no timer or sign-up.",
+  "how": [
+   "Look at the jumbled letters. Every letter is used exactly once.",
+   "Tap the letters in the order you think spells the word. They appear in the boxes above.",
+   "Made a mistake? Press Undo to remove the last letter, or Clear to start the word again.",
+   "Stuck? Press 'Show me the word'. There is no penalty, and the next word is waiting."
+  ],
+  "trains": "Word Scramble exercises word finding, spelling and flexible thinking. You have to look past the order the letters are in and picture how they could fit together, which uses language knowledge and a little visual imagination. Short common words come first, and longer words appear gradually as you succeed, so the challenge grows at your own pace.",
+  "tip": "Try looking for common letter pairs such as 'th', 'ch' or 'er' and common endings such as 'ing' or 'ed'. Say possible words out loud. Playing together works well because two people often see different words in the same letters, and talking about a word you both know is a nice memory exercise too."
+ }
+]

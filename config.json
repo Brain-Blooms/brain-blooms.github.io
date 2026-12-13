@@ -1,0 +1,15 @@
+{
+  "site_name": "BrainBloom",
+  "tagline": "Friendly brain games to keep your mind active and enjoy it. Free, no sign-up, private.",
+  "site_url": "https://brain-blooms.github.io/",
+  "skills": {
+    "Memory": {"icon": "🧠", "blurb": "Remembering faces, places, words and sequences."},
+    "Attention": {"icon": "👀", "blurb": "Noticing details and staying focused."},
+    "Speed": {"icon": "⚡", "blurb": "Quick, relaxed thinking and reacting."},
+    "Problem solving": {"icon": "🧩", "blurb": "Planning ahead and finding patterns."},
+    "Language": {"icon": "💬", "blurb": "Words, spelling and meaning."},
+    "Visual-spatial": {"icon": "🧭", "blurb": "Shapes, directions and mental pictures."},
+    "Calm": {"icon": "🌿", "blurb": "Slow down, breathe, and feel good."}
+  },
+  "banned_words": ["prevent", "cure", "treat ", "treatment", "reduce your risk", "reduces risk", "clinically proven", "diagnos", "heal"]
+}

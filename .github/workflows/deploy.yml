@@ -1,0 +1,47 @@
+# Checks, smoke-tests (plays every game in a headless browser), builds and publishes to GitHub Pages on every push to main.
+name: Deploy site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Check games (rules + JS syntax)
+        run: python scripts/check_js.py
+      - name: Build site
+        run: OUT_DIR=public SITE_URL="${{ steps.pages.outputs.base_url }}/" python build.py
+      - name: Smoke test (every game must be winnable)
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+          OUT_DIR=public python scripts/smoke_test.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

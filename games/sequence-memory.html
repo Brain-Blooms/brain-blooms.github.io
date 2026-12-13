@@ -1,0 +1,69 @@
+<script>
+(function () {
+  var GLYPHS = ["▲", "●", "■", "◆", "★", "♥"];
+  var NAMES = ["triangle", "circle", "square", "diamond", "star", "heart"];
+  var model = null;
+
+  function start(round) {
+    var count = round.level <= 4 ? 4 : 6;
+    var len = 2 + Math.ceil(round.level * 0.8);
+    var seq = [];
+    for (var i = 0; i < len; i++) seq.push(Bloom.rand(0, count - 1));
+    var pos = 0, ready = false, over = false;
+
+    var info = Bloom.el("p", { class: "bb-info", text: "Watch carefully..." });
+    var grid = Bloom.el("div", { class: "bb-grid" });
+    grid.style.gridTemplateColumns = "repeat(" + (count === 4 ? 2 : 3) + ", 92px)";
+    var tiles = [];
+    for (var t = 0; t < count; t++) {
+      (function (t) {
+        var b = Bloom.el("button", { class: "bb-tile", type: "button", "aria-label": NAMES[t], text: GLYPHS[t], disabled: "" });
+        b.style.minHeight = "92px"; b.style.fontSize = "2.4rem";
+        b.addEventListener("click", function () { tap(t); });
+        grid.appendChild(b); tiles.push(b);
+      })(t);
+    }
+    round.root.appendChild(info);
+    round.root.appendChild(grid);
+    model = { seq: seq, tiles: tiles, isReady: function () { return ready; } };
+
+    function setEnabled(on) { tiles.forEach(function (b) { b.disabled = !on; }); }
+
+    async function play() {
+      await Bloom.sleep(700);
+      for (var i = 0; i < seq.length; i++) {
+        tiles[seq[i]].classList.add("lit");
+        Bloom.say(NAMES[seq[i]]);
+        await Bloom.sleep(800);
+        tiles[seq[i]].classList.remove("lit");
+        await Bloom.sleep(450);
+      }
+      info.textContent = "Your turn: repeat the order (" + seq.length + " taps).";
+      setEnabled(true); ready = true; tiles[0].focus();
+    }
+
+    function tap(t) {
+      if (!ready || over) return;
+      if (t === seq[pos]) {
+        tiles[t].classList.add("good");
+        setTimeout(function () { tiles[t].classList.remove("good"); }, 250);
+        pos++;
+        info.textContent = pos + " of " + seq.length;
+        if (pos === seq.length) { over = true; ready = false; setEnabled(false); round.end(true, "You repeated all " + seq.length + " steps."); }
+      } else {
+        over = true; ready = false; setEnabled(false);
+        tiles[t].classList.add("bad");
+        round.end(false, "That one was step " + (pos + 1) + " of " + seq.length + ".");
+      }
+    }
+    play();
+  }
+
+  Bloom.game("sequence-memory", start, {
+    auto: async function () {
+      while (!model.isReady()) await Bloom.sleep(100);
+      for (var i = 0; i < model.seq.length; i++) { model.tiles[model.seq[i]].click(); await Bloom.sleep(30); }
+    }
+  });
+})();
+</script>

@@ -1,0 +1,85 @@
+<style>
+.ws-slots{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;margin:.6rem 0}
+.ws-slot{min-width:48px;min-height:56px;border-bottom:4px solid var(--line);font-size:1.8rem;font-weight:700;text-align:center;text-transform:uppercase}
+</style>
+<script>
+(function () {
+  var WORDS = {
+    4: ["gold","farm","lamp","rain","bird","milk","tree","star","cake","song","moon","rose"],
+    5: ["apple","bread","chair","dance","earth","fruit","green","happy","light","music","plant","smile"],
+    6: ["garden","orange","pocket","window","summer","family","button","bridge","candle","circle","forest","jacket"],
+    7: ["kitchen","morning","picture","blanket","journey","holiday","balcony","chicken","evening","teacher","pattern","lantern"],
+    8: ["sunshine","computer","birthday","mountain","notebook","umbrella","rainbow","festival","elephant","painting","sandwich","treasure"]
+  };
+  var model = null;
+
+  function scramble(w) {
+    var s, tries = 0;
+    do { s = Bloom.shuffle(w.split("")); tries++; } while (s.join("") === w && tries < 20);
+    return s;
+  }
+
+  function start(round) {
+    var len = 4 + Math.floor((round.level - 1) / 2);
+    var word = Bloom.pick(WORDS[len]);
+    var letters = scramble(word);
+    var chosen = [];      // indexes into letters, in order tapped
+    var wrongChecks = 0, over = false;
+
+    var info = Bloom.el("p", { class: "bb-info", text: round.level <= 4 ? "Make a word. It starts with " + word[0].toUpperCase() + "." : "Make a word using all the letters." });
+    var slots = Bloom.el("div", { class: "ws-slots", "aria-label": "Your word" });
+    var pool = Bloom.el("div", { class: "bb-row" });
+    var controls = Bloom.el("div", { class: "bb-row" });
+    var tiles = letters.map(function (ch, i) {
+      var b = Bloom.el("button", { class: "bb-tile", type: "button", text: ch.toUpperCase(), "aria-label": "Letter " + ch });
+      b.addEventListener("click", function () { choose(i); });
+      pool.appendChild(b); return b;
+    });
+    var undo = Bloom.el("button", { class: "bb-btn alt", type: "button", text: "Undo", onclick: function () { chosen.pop(); draw(); } });
+    var clear = Bloom.el("button", { class: "bb-btn alt", type: "button", text: "Clear", onclick: function () { chosen = []; draw(); } });
+    var giveUp = Bloom.el("button", { class: "bb-btn alt", type: "button", text: "Show me the word", onclick: function () { finish(false); } });
+    controls.appendChild(undo); controls.appendChild(clear); controls.appendChild(giveUp);
+    round.root.appendChild(info); round.root.appendChild(slots); round.root.appendChild(pool); round.root.appendChild(controls);
+    model = { word: word, tiles: tiles, letters: letters };
+
+    function draw() {
+      slots.innerHTML = "";
+      for (var k = 0; k < len; k++) {
+        slots.appendChild(Bloom.el("span", { class: "ws-slot", text: chosen[k] !== undefined ? letters[chosen[k]] : "" }));
+      }
+      tiles.forEach(function (b, i) { b.disabled = over || chosen.indexOf(i) !== -1; b.style.opacity = chosen.indexOf(i) !== -1 ? ".35" : "1"; });
+    }
+    function choose(i) {
+      if (over || chosen.indexOf(i) !== -1 || chosen.length >= len) return;
+      chosen.push(i); draw();
+      if (chosen.length === len) {
+        var guess = chosen.map(function (c) { return letters[c]; }).join("");
+        if (guess === word) finish(true);
+        else {
+          wrongChecks++;
+          info.textContent = "Not quite. Press Undo or Clear and try another order.";
+          if (wrongChecks >= 4) finish(false);
+        }
+      }
+    }
+    function finish(won) {
+      if (over) return; over = true; draw();
+      if (!won) { slots.innerHTML = ""; word.split("").forEach(function (ch) { slots.appendChild(Bloom.el("span", { class: "ws-slot", text: ch })); }); }
+      info.textContent = won ? "The word was " + word.toUpperCase() + "." : "The word was " + word.toUpperCase() + ".";
+      round.end(won, "The word was " + word.toUpperCase() + ".");
+    }
+    draw();
+  }
+
+  Bloom.game("word-scramble", start, {
+    auto: function () {
+      var used = {};
+      model.word.split("").forEach(function (ch) {
+        for (var i = 0; i < model.letters.length; i++) {
+          if (!used[i] && model.letters[i] === ch) { used[i] = true; model.tiles[i].click(); break; }
+        }
+      });
+    }
+  });
+})();
+</script>
